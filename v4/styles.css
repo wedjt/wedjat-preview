@@ -780,3 +780,60 @@ body.nav-open .burger span::after{top:0;transform:rotate(-45deg)}
   .strip-item{padding-block:calc(12 * var(--u))}
 }
 @media (min-width:861px){ .svc-media{order:2} .svc-body{order:1} }
+
+/* v4 pass 6: reference card composition — badge at the top of the copy column,
+   art fading into the copy, flatter card (measured ~295x105 ref px) */
+@media (min-width:861px){
+  .svc{grid-template-columns:43% 57%;min-height:calc(112 * var(--u))}
+  .svc-media{min-height:calc(112 * var(--u))}
+  .svc-media::after{
+    background:linear-gradient(to right,rgba(8,11,16,0) 34%,rgba(8,11,16,.45) 66%,rgba(8,11,16,.9) 88%,#080C12 100%);
+  }
+  .svc-body{
+    justify-content:center;align-items:center;text-align:center;
+    padding:calc(9 * var(--u)) calc(11 * var(--u)) calc(9 * var(--u));
+  }
+  .svc-ico{
+    position:static;inset:auto;display:block;
+    width:calc(46 * var(--u));height:calc(38 * var(--u));
+    margin:0 auto calc(5 * var(--u));
+  }
+  .svc-body h3{font-size:calc(14.5 * var(--u));margin-bottom:calc(4 * var(--u))}
+  .svc-body p{font-size:calc(11 * var(--u));line-height:1.7;max-width:calc(158 * var(--u));margin:0 auto}
+  .svc-body .link-arrow{margin-top:calc(6 * var(--u));justify-content:center;font-size:calc(11 * var(--u))}
+  .svc-grid{gap:calc(14 * var(--u))}
+  .svc::before{inset:calc(6 * var(--u))}
+  .svc::after{
+    background:
+      url(assets/kit/corner-tl.png) calc(4 * var(--u)) calc(4 * var(--u))/calc(20 * var(--u)) auto no-repeat,
+      url(assets/kit/corner-tr.png) calc(100% - 4 * var(--u)) calc(4 * var(--u))/calc(20 * var(--u)) auto no-repeat,
+      url(assets/kit/corner-bl.png) calc(4 * var(--u)) calc(100% - 4 * var(--u))/calc(20 * var(--u)) auto no-repeat,
+      url(assets/kit/corner-br.png) calc(100% - 4 * var(--u)) calc(100% - 4 * var(--u))/calc(20 * var(--u)) auto no-repeat;
+  }
+}
+
+/* v4 pass 6b: tighten the copy column so titles sit on one line and the card reads flat */
+@media (min-width:861px){
+  .svc-body{padding:calc(8 * var(--u)) calc(9 * var(--u))}
+  .svc-ico{width:calc(40 * var(--u));height:calc(33 * var(--u));margin:0 auto calc(2 * var(--u))}
+  .svc-ico svg{width:calc(15 * var(--u));height:calc(15 * var(--u))}
+  .svc-body h3{font-size:calc(12.6 * var(--u));line-height:1.35;margin-bottom:calc(3 * var(--u))}
+  .svc-body p{font-size:calc(10.2 * var(--u));line-height:1.62;max-width:calc(150 * var(--u))}
+  .svc-body .link-arrow{margin-top:calc(5 * var(--u));font-size:calc(10.2 * var(--u))}
+  .svc-body .link-arrow svg{width:calc(11 * var(--u));height:calc(11 * var(--u))}
+}
+
+/* v4 pass 6c: mobile keeps the badge on the art/copy boundary now that it lives in the copy block */
+@media (max-width:860px){
+  .svc-body{position:relative}
+  .svc-ico{position:absolute;inset-block-start:-26px;inset-block-end:auto;inset-inline-start:22px;margin:0}
+}
+/* v4 pass 6d: flatter desktop card, closer to the reference's 295x105 */
+@media (min-width:861px){
+  .svc-body{padding:calc(7 * var(--u)) calc(9 * var(--u))}
+  .svc-ico{width:calc(36 * var(--u));height:calc(30 * var(--u));margin-bottom:calc(1 * var(--u))}
+  .svc-ico svg{width:calc(14 * var(--u));height:calc(14 * var(--u))}
+  .svc-body h3{font-size:calc(12.2 * var(--u));margin-bottom:calc(2 * var(--u))}
+  .svc-body p{font-size:calc(9.9 * var(--u));line-height:1.58}
+  .svc-body .link-arrow{margin-top:calc(4 * var(--u));font-size:calc(9.9 * var(--u))}
+}
