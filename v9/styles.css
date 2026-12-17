@@ -1094,3 +1094,28 @@ html[lang="en"] .hero-sub b{display:none}
 
 html[lang="en"] .hero-sub{max-width:42ch}
 html[lang="en"] .hero-sub span:not(:last-child)::after{content:"·";margin-inline:.5em;color:#D4AF37;opacity:.9}
+
+/* ---------- strip: one line, one baseline, optically matched marks ---------- */
+@media (min-width:861px){
+  .strip-item span{white-space:nowrap}
+  .strip-item{gap:calc(5.5 * var(--u))}
+}
+@media (min-width:861px) and (max-width:1180px){
+  .strip-item{font-size:.86rem;gap:8px}
+  .strip-item img.kit-ico{width:26px;height:26px}
+}
+/* optical sizing: dense or solid marks read heavier than open line marks */
+.strip-item img.kit-ico[src*="06-icon-horus-falcon"],
+.why-item img.kit-ico[src*="06-icon-horus-falcon"],
+.svc .svc-ico img[src*="06-icon-horus-falcon"]{transform:scale(.88)}
+.strip-item img.kit-ico[src*="11-icon-database"],
+.why-item img.kit-ico[src*="11-icon-database"],
+.svc .svc-ico img[src*="11-icon-database"]{transform:scale(.86)}
+.strip-item img.kit-ico[src*="05-icon-eye-shield"],
+.why-item img.kit-ico[src*="05-icon-eye-shield"],
+.svc .svc-ico img[src*="05-icon-eye-shield"]{transform:scale(.94)}
+.strip-item img.kit-ico[src*="16-icon-infinity-loop"],
+.why-item img.kit-ico[src*="16-icon-infinity-loop"],
+.svc .svc-ico img[src*="16-icon-infinity-loop"]{transform:scale(1.05)}
+.strip-item img.kit-ico[src*="12-icon-cloud-eye"],
+.why-item img.kit-ico[src*="12-icon-cloud-eye"]{transform:scale(1.02)}
