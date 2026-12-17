@@ -36,14 +36,24 @@
     <a class="brand" href="../" aria-label="WEDJAT — الصفحة الرئيسية">
       <img src="../assets/logo-gold.png" alt="WEDJAT" width="1100" height="1100">
     </a>
-    <nav class="nav" aria-label="التنقل الرئيسي" id="mainNav">
-      <a href="../">الرئيسية</a>
-      <a href="../about/">من نحن</a>
-      <a href="../services/" aria-current="page">الخدمات</a>
-      <a href="../hosting/">الاستضافة</a>
-      <a href="../enterprise/">حلول الشركات</a>
-      <a href="../contact/">اتصل بنا</a>
-    </nav>
+    <ul class="nav" aria-label="التنقل الرئيسي" id="mainNav">
+      <li class="nav-item"><a href="../">الرئيسية</a></li>
+      <li class="nav-item"><a href="../about/">من نحن</a></li>
+      <li class="nav-item has-sub"><a href="../services/" aria-current="page">الخدمات</a><button class="sub-toggle" type="button" aria-expanded="false" aria-label="قائمة الخدمات" aria-controls="svcMenu"><span aria-hidden="true"></span></button><ul class="submenu" id="svcMenu">
+          <li><a href="../hosting/">استضافة المواقع</a></li>
+          <li><a href="../servers/">الخوادم والبنية التحتية</a></li>
+          <li><a href="../cloud/">الحلول السحابية</a></li>
+          <li><a href="../security/">الأمن والحماية الرقمية</a></li>
+          <li><a href="../software/">تطوير البرمجيات والحلول الرقمية</a></li>
+          <li><a href="../enterprise/">الحلول التقنية للشركات</a></li>
+          <li><a href="../content/">إدارة المحتوى والنشر الرقمي</a></li>
+          <li><a href="../marketing/">التسويق الإلكتروني</a></li>
+          <li><a href="../ads/">الحملات الإعلانية</a></li>
+        </ul></li>
+      <li class="nav-item"><a href="../hosting/">الاستضافة</a></li>
+      <li class="nav-item"><a href="../enterprise/">حلول الشركات</a></li>
+      <li class="nav-item"><a href="../contact/">اتصل بنا</a></li>
+    </ul>
     <div class="head-actions">
       <a class="btn btn-gold" href="../contact/">تواصل معنا</a>
       <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mainNav" id="navToggle"><span></span></button>
@@ -52,7 +62,6 @@
 </header>
 <main>
 <section class="page-hero" data-hero="services">
-  <div class="ph-bg" aria-hidden="true"></div>
   <div class="wrap ph-in">
     <div class="ph-copy">
       <nav class="crumbs" aria-label="مسار التصفح"><a href="../">الرئيسية</a><span class="sep" aria-hidden="true">·</span><span aria-current="page">الخدمات</span></nav>
@@ -61,6 +70,7 @@
       
     </div>
   </div>
+  <div class="ph-bg" aria-hidden="true"></div>
 </section>
 <div class="frieze" aria-hidden="true"></div>
 
@@ -123,7 +133,7 @@
         <a class="link-arrow" href="../marketing/">اكتشف الخدمة <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc-tile reveal">
-        <span class="tile-ico"><img src="../assets/kit/10-icon-winged-sun.png" alt="" loading="lazy"></span>
+        <span class="tile-ico"><img src="../assets/kit/13-icon-cloud-nodes.png" alt="" loading="lazy"></span>
         <h3>الحملات الإعلانية</h3>
         <p>إعداد وإدارة الحملات الإعلانية الرقمية وفق أهداف النشاط والجمهور المستهدف.</p>
         <a class="link-arrow" href="../ads/">اكتشف الخدمة <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
@@ -220,6 +230,12 @@
     var open=document.body.classList.toggle('nav-open');
     t.setAttribute('aria-expanded',open?'true':'false');
   });
+  var st=document.querySelector('.sub-toggle');
+  if(st){st.addEventListener('click',function(e){
+    e.preventDefault();
+    var open=document.querySelector('.has-sub').classList.toggle('sub-open');
+    st.setAttribute('aria-expanded',open?'true':'false');
+  });}
   document.querySelectorAll('#mainNav a').forEach(function(a){
     a.addEventListener('click',function(){document.body.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');});
   });}
