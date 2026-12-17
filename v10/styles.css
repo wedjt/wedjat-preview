@@ -1618,6 +1618,7 @@ body.v10 .contact-side h2,
 body.v10 .contact-form-wrap h2,
 body.v10 .two-card h2,
 body.v10 .band-in h2{font-size:var(--fs-h2);line-height:1.42}
+body.v10 .why-item strong{font-size:var(--fs-body);line-height:1.5}
 body.v10 .svc-tile h3,
 body.v10 .area-card h3,
 body.v10 .value h3,
@@ -1642,7 +1643,8 @@ body.v10 .contact-list a,
 body.v10 .contact-list span:not(.ci),
 body.v10 .form-lead,
 body.v10 .form-note,
-body.v10 .muted-small{font-size:var(--fs-sm);line-height:1.95}
+body.v10 .muted-small,
+body.v10 .why-item span{font-size:var(--fs-sm);line-height:1.9}
 body.v10 .eyebrow,
 body.v10 .crumbs,
 body.v10 .field label,
