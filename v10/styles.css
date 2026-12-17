@@ -1742,3 +1742,18 @@ body.v10 .infra{background:linear-gradient(180deg,rgba(18,34,56,.26),transparent
 @media (max-width:600px){
   body.v10 .ph-bg{width:calc(100% - 36px);margin-top:22px}
 }
+
+/* v10.2 - section plates */
+.art-plate{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.art-plate img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:center}
+.section.contact-art{padding-block:clamp(26px,3.4vw,46px)}
+.section.contact-art .wrap{max-width:var(--maxw,1345px)}
+.split.flip .split-media{order:2}
+.split.flip .split-copy{order:1}
+.section.story .split-media img,.section.philosophy .split-media img,.section.intro .split-media img,.section.why .split-media img,.section.infra .split-media img{display:block;width:100%;height:auto;border-radius:4px}
+.split-copy .check-list{margin-top:1.2rem}
+.section.intro .split-copy .prose p:first-child{margin-top:0}
+@media (max-width:820px){
+  .split.flip .split-media{order:0}
+  .section.contact-art{padding-block:20px}
+}
