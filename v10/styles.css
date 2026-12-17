@@ -1588,3 +1588,155 @@ body.v10 .nav a{white-space:nowrap;font-size:clamp(.82rem,.88vw,.93rem)}
 body.v10 .head-actions{gap:10px}
 body.v10 .head-actions .btn{padding:.78rem 1.15rem;font-size:.88rem}
 @media (min-width:1180px){ body.v10 .head-in{padding-block:8px} }
+
+/* ============================================================
+   v10.1 — review pass
+   1. inner hero matches the home hero (width, height, gutters)
+   2. one type scale, with a readable floor
+   3. services submenu in the header
+   4. footer links down a step
+   5. photo-free bands where a plate repeated another page
+   ============================================================ */
+
+/* ---------- one type scale ---------- */
+body.v10{
+  --fs-meta:.86rem;
+  --fs-sm:.95rem;
+  --fs-body:1rem;
+  --fs-lead:1.06rem;
+  --fs-h1:clamp(1.75rem,2.95vw,2.6rem);
+  --fs-h2:clamp(1.55rem,2.4vw,2.2rem);
+  --fs-h3:clamp(1rem,1.05vw,1.12rem);
+}
+body.v10 .section-head h2,
+body.v10 .why h2,
+body.v10 .cta h2,
+body.v10 .split-copy h2,
+body.v10 .vm-card h2,
+body.v10 .philosophy h2,
+body.v10 .contact-side h2,
+body.v10 .contact-form-wrap h2,
+body.v10 .two-card h2,
+body.v10 .band-in h2{font-size:var(--fs-h2);line-height:1.42}
+body.v10 .svc-tile h3,
+body.v10 .area-card h3,
+body.v10 .value h3,
+body.v10 .step h3,
+body.v10 .pkg h3,
+body.v10 .mini-head{font-size:var(--fs-h3);line-height:1.55}
+body.v10 .page-hero h1{font-size:var(--fs-h1)}
+body.v10 .prose p,
+body.v10 .ph-lead p,
+body.v10 .hero-sub-p p,
+body.v10 .split-copy p{font-size:var(--fs-body);line-height:2.05}
+body.v10 .svc-tile p,
+body.v10 .area-card p,
+body.v10 .value p,
+body.v10 .pkg-list li,
+body.v10 .pkg-desc,
+body.v10 .step p,
+body.v10 .faq-a,
+body.v10 .two-card p,
+body.v10 .vm-card p,
+body.v10 .contact-list a,
+body.v10 .contact-list span:not(.ci),
+body.v10 .form-lead,
+body.v10 .form-note,
+body.v10 .muted-small{font-size:var(--fs-sm);line-height:1.95}
+body.v10 .eyebrow,
+body.v10 .crumbs,
+body.v10 .field label,
+body.v10 .pkg h4,
+body.v10 .value .v-n{font-size:var(--fs-meta)}
+body.v10 .faq-item summary{font-size:var(--fs-body)}
+
+/* ---------- inner hero = home hero ---------- */
+@media (min-width:861px){
+  body.v10 .page-hero{min-height:calc(380 * var(--u))}
+  body.v10 .ph-copy{max-width:min(600px,54%)}
+}
+@media (max-width:860px){
+  body.v10 .page-hero{min-height:0;padding-block:34px 40px}
+  body.v10 .ph-bg,
+  body.v10 .page-hero::after{inset-inline:24px}
+}
+@media (max-width:600px){
+  body.v10 .ph-bg,
+  body.v10 .page-hero::after{inset-inline:18px}
+}
+/* the portrait plate: keep the head in the frame at every size */
+body.v10 [data-hero="about"] .ph-bg{background-position:center 8%}
+@media (max-width:860px){ body.v10 [data-hero="about"] .ph-bg{background-position:26% center} }
+
+/* ---------- header: services submenu ---------- */
+body.v10 .nav{list-style:none}
+body.v10 .nav-item{position:relative;display:flex;align-items:center;gap:2px}
+body.v10 .sub-toggle{
+  background:none;border:0;padding:6px 4px;cursor:pointer;display:grid;place-items:center;color:#C9B579;
+}
+body.v10 .sub-toggle span{
+  width:6px;height:6px;border-inline-end:1.4px solid currentColor;border-bottom:1.4px solid currentColor;
+  transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s var(--ease);display:block;
+}
+body.v10 .has-sub:hover .sub-toggle span,
+body.v10 .has-sub.sub-open .sub-toggle span{transform:rotate(225deg) translate(-1px,-1px)}
+body.v10 .submenu{
+  position:absolute;top:calc(100% + 16px);inset-inline-start:-16px;min-width:290px;
+  margin:0;padding:.45rem 0;list-style:none;z-index:80;
+  background:rgba(8,12,18,.985);border:1px solid rgba(212,175,55,.32);
+  box-shadow:0 28px 64px -28px #000,inset 0 0 0 1px rgba(212,175,55,.08);
+  opacity:0;visibility:hidden;transform:translateY(-6px);
+  transition:opacity .18s var(--ease),transform .18s var(--ease),visibility .18s;
+}
+body.v10 .has-sub:hover .submenu,
+body.v10 .has-sub:focus-within .submenu,
+body.v10 .has-sub.sub-open .submenu{opacity:1;visibility:visible;transform:none}
+body.v10 .submenu li{margin:0}
+body.v10 .submenu a{
+  display:block;padding:.52rem 1.05rem;font-size:.86rem;line-height:1.6;color:#B9C3CF;
+  border:0;white-space:nowrap;
+}
+body.v10 .submenu a::after{content:none}
+body.v10 .submenu a:hover{background:rgba(212,175,55,.09);color:#F2E4B6}
+@media (max-width:860px){
+  body.v10 .nav-item{display:block;position:static}
+  body.v10 .sub-toggle{position:absolute;inset-inline-end:16px;top:6px;padding:10px}
+  body.v10 .submenu{
+    position:static;opacity:1;visibility:visible;transform:none;min-width:0;
+    display:none;background:none;border:0;box-shadow:none;padding:0 0 .5rem;
+  }
+  body.v10 .has-sub.sub-open .submenu{display:block}
+  body.v10 .submenu a{padding:.6rem 1rem .6rem 2rem;font-size:.9rem;border-bottom:1px solid rgba(212,175,55,.07)}
+}
+
+/* ---------- footer links: one step down ---------- */
+body.v10 .foot-col a{font-size:.84rem;line-height:1.95}
+body.v10 .foot-col li{margin-bottom:.05rem}
+body.v10 .foot-col h4{font-size:.9rem;margin-bottom:.85rem}
+body.v10 .foot-brand p{font-size:.88rem}
+body.v10 .foot-bottom{font-size:.8rem}
+
+/* ---------- photo-free band (until each section has its own plate) ---------- */
+body.v10 .band-in{max-width:840px;margin-inline:auto;text-align:center;position:relative;z-index:1}
+body.v10 .band-in h2{margin:.4rem 0 1.25rem}
+body.v10 .band-in .prose{max-width:760px}
+body.v10 .band-in .prose p{text-align:center;margin-bottom:.85rem}
+body.v10 .story,
+body.v10 .infra{background:linear-gradient(180deg,rgba(18,34,56,.26),transparent 72%)}
+
+/* ---------- phones: the plate sits under the copy, same gutter as the home hero ---------- */
+@media (max-width:860px){
+  body.v10 .page-hero{display:block;min-height:0;padding-block:30px 36px}
+  body.v10 .page-hero::after{content:none}
+  body.v10 .ph-bg{
+    position:relative;inset:auto;z-index:0;
+    width:calc(100% - 48px);margin:26px auto 0;aspect-ratio:16/10;height:auto;
+    border:1px solid rgba(212,175,55,.38);
+    box-shadow:0 24px 54px -30px rgba(0,0,0,.95);
+    background-position:center;
+  }
+  body.v10 .ph-in{position:relative;z-index:1}
+}
+@media (max-width:600px){
+  body.v10 .ph-bg{width:calc(100% - 36px);margin-top:22px}
+}
